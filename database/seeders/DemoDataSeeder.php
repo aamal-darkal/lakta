@@ -108,7 +108,7 @@ class DemoDataSeeder extends Seeder
         $now = now();
 
         foreach ($items as $key => [$owner, $category, $condition, $type, $title, $description, $price, $count, $state, $hint, $lat, $lng, $variants, $maxRent, $rentUnit, $images]) {
-            $createdAt = $now->copy()->subDays(random_int(20, 60));
+            $createdAt = $now->copy()->subDays(random_int(1, 40));
 
             $this->items[$key] = DB::table('items')->insertGetId([
                 'owner_id' => $this->users[$owner],

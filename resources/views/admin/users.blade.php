@@ -59,7 +59,7 @@
                 {{ $user->is_blocked ? 'محظور' : 'نشط' }}
               </span>
             </td>
-            <td><a href="{{ request()->fullUrlWithQuery(['user' => $user->id]) }}" class="link">عرض</a></td>
+            <td><a href="{{ request()->fullUrlWithQuery(['user' => $user->id]) }}" class="btn btn--light btn--xs"><x-icon name="eye" />عرض</a></td>
           </tr>
         @endforeach
       </tbody>

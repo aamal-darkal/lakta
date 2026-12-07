@@ -16,7 +16,7 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware): void {
         // المستخدم المسجّل دخوله اذا فتح صفحات الدخول أو التسجيل منوديه عالملف الشخصي
-        $middleware->redirectUsersTo(fn () => route('profile.show'));
+        $middleware->redirectUsersTo(fn () => route(auth()->user()?->is_admin ? 'admin.dashboard' : 'profile.show'));
 
         // المستخدم المحظور بينطلع من حسابه بأي طلب
         $middleware->web(append: [EnsureUserIsNotBlocked::class]);

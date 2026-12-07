@@ -112,13 +112,13 @@
           <h2 class="panel__title">أحدث البلاغات <span class="status status--danger">{{ $stats['open_reports'] }} بلاغات غير محسومة</span></h2>
           <p class="panel__subtitle">بلاغات المستخدمين بانتظار المراجعة والتدقيق الإداري</p>
         </div>
-        <a href="{{ route('admin.reports.index') }}" class="link">عرض سجل البلاغات <x-icon name="chevron-left" /></a>
+        <a href="{{ route('admin.reports.index') }}" class="btn btn--light btn--sm">عرض سجل البلاغات <x-icon name="chevron-left" /></a>
       </div>
 
       <div class="table-wrap">
         <table class="data-table">
           <thead>
-            <tr><th>المُبلِّغ</th><th>الغرض المُبلَّغ عنه</th><th>السبب</th><th>التاريخ</th></tr>
+            <tr><th>المُبلِّغ</th><th>الغرض المُبلَّغ عنه</th><th>السبب</th><th>التاريخ</th><th>إجراء</th></tr>
           </thead>
           <tbody>
             @forelse ($latestReports as $report)
@@ -127,9 +127,10 @@
                 <td>{{ $report->item_title ?? 'غرض محذوف' }}</td>
                 <td>{{ \Illuminate\Support\Str::limit($report->reason, 50) }}</td>
                 <td class="muted">{{ \App\Support\Dates::ago(\Illuminate\Support\Carbon::parse($report->reported_at)) }}</td>
+                <td><a href="{{ route('admin.reports.index', ['report' => $report->id]) }}" class="btn btn--light btn--xs"><x-icon name="eye" />مراجعة</a></td>
               </tr>
             @empty
-              <tr><td colspan="4" class="muted">لا توجد بلاغات مفتوحة حالياً.</td></tr>
+              <tr><td colspan="5" class="muted">لا توجد بلاغات مفتوحة حالياً.</td></tr>
             @endforelse
           </tbody>
         </table>

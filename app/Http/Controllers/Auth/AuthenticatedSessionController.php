@@ -28,7 +28,10 @@ class AuthenticatedSessionController extends Controller
 
         $request->session()->regenerate();
 
-        return redirect()->intended(route('profile.show', absolute: false));
+        // المشرف بيروح للوحة المشرف، وباقي المستخدمين للملف الشخصي
+        $home = $request->user()->is_admin ? 'admin.dashboard' : 'profile.show';
+
+        return redirect()->intended(route($home, absolute: false));
     }
 
     /**
