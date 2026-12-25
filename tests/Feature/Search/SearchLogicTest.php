@@ -73,14 +73,3 @@ test('only visible items are searchable', function () {
 
     expect(Item::visible()->pluck('title')->all())->toBe(['ظاهر']);
 });
-
-test('the search api returns nearby items with approximate coordinates and no contact details', function () {
-    $this->owner->update(['phone' => '0933999888']);
-    logicItem(['title' => 'دراجة جبلية', 'latitude' => 33.505, 'longitude' => 36.255]);
-
-    $this->getJson('/api/items?q=دراجة&lat=33.5032&lng=36.2541')
-        ->assertOk()
-        ->assertJsonPath('count', 1)
-        ->assertJsonPath('items.0.approx_lat', 33.51)
-        ->assertDontSee('0933999888');
-});

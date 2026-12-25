@@ -81,9 +81,6 @@ class UserController extends Controller
 
         $user->forceFill(['is_blocked' => true])->save();
 
-        // تسجيل خروجه من كل الأجهزة (توكنات الـ API)
-        $user->tokens()->delete();
-
         ActivityLog::record('update', $user, ['is_blocked' => false], ['is_blocked' => true, 'reason' => $data['reason']]);
         Notification::send($user->id, 'تم حظر حسابك', 'تم حظر حسابك من قبل الإدارة. السبب: '.$data['reason']);
 

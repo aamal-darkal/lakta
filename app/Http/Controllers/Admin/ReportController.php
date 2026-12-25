@@ -70,7 +70,6 @@ class ReportController extends Controller
             }
 
             $reportedUser->forceFill(['is_blocked' => true])->save();
-            $reportedUser->tokens()->delete();
             ActivityLog::record('update', $reportedUser, ['is_blocked' => false], ['is_blocked' => true, 'report_id' => $report->id]);
             Notification::send($reportedUser->id, 'تم حظر حسابك', 'تم حظر حسابك بعد مراجعة بلاغ مقدّم ضدك.'.($note ? ' ملاحظة الإدارة: '.$note : ''));
         }
